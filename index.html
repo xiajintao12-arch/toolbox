@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧰 功能库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f5f5;
+  --surface:#fff;
+  --ink:#000;
+  --ink-dim:#333;
+  --ink-muted:#999;
+  --ink-faint:#ccc;
+  --border:#e5e5e5;
+  --shadow:0 2px 16px rgba(0,0,0,.04);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.06);
+  --radius:24px;
+  --radius-sm:14px;
+  --radius-xs:10px;
+  --nav-h:64px;
+  --header-h:56px;
+  --c-red:#e06060;
+  --c-orange:#e08040;
+  --c-yellow:#c0a030;
+  --c-green:#50a070;
+  --c-teal:#50a090;
+  --c-blue:#6090c0;
+  --c-purple:#9070a0;
+  --c-pink:#c07090;
+  --c-rose:#c06070;
+}
+body{
+  background:var(--bg);
+  font-family:'Noto Sans SC','Inter',system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  min-height:100vh;padding:0;margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── App Shell ── */
+.app{max-width:500px;margin:0 auto;min-height:100vh;position:relative;background:var(--surface);}
+.header{
+  height:var(--header-h);display:flex;align-items:center;padding:0 20px;
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;
+  background:var(--surface);
+}
+.header-back{
+  width:36px;height:36px;border:none;background:var(--bg);border-radius:50%;
+  font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  margin-right:12px;color:var(--ink);transition:.12s;flex-shrink:0;
+}
+.header-back:hover{background:var(--border);}
+.header-back.hidden{opacity:0;pointer-events:none;}
+.header-title{font-size:16px;font-weight:700;flex:1;}
+.header-title span{color:var(--ink-muted);font-weight:400;}
+
+/* ── Views ── */
+.view{display:none;padding:0 0 var(--nav-h);animation:fadeIn .2s ease;}
+.view.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Nav ── */
+.nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:500px;height:var(--nav-h);
+  background:var(--surface);border-top:1px solid var(--border);
+  display:flex;z-index:100;padding:0 4px;
+}
+.nav-btn{
+  flex:1;border:none;background:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;padding:6px 0;border-radius:var(--radius-xs);
+  transition:.12s;position:relative;
+}
+.nav-btn .nav-icon{font-size:20px;line-height:1;}
+.nav-btn .nav-label{font-size:10px;font-weight:500;color:var(--ink-muted);}
+.nav-btn.active .nav-label{color:var(--ink);font-weight:700;}
+.nav-btn.active::after{
+  content:'';position:absolute;top:-1px;left:20%;right:20%;height:2.5px;
+  background:var(--ink);border-radius:3px;
+}
+
+/* ── Dashboard ── */
+.dash{padding:24px 20px 0;}
+.dash-greeting{font-size:24px;font-weight:900;line-height:1.3;}
+.dash-greeting small{display:block;font-size:13px;font-weight:400;color:var(--ink-muted);margin-top:4px;}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}
+.dash-card{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:20px 16px;cursor:pointer;transition:.15s;text-align:left;
+  box-shadow:var(--shadow);
+}
+.dash-card:hover{border-color:var(--ink);box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+.dash-card:active{transform:scale(.97);}
+.dash-card .card-icon{font-size:32px;margin-bottom:10px;}
+.dash-card .card-title{font-size:15px;font-weight:700;color:var(--ink);}
+.dash-card .card-desc{font-size:12px;color:var(--ink-muted);margin-top:4px;line-height:1.4;}
+.dash-card.coming .card-title{color:var(--ink-faint);}
+.dash-card.coming{cursor:default;}
+.dash-card.coming:hover{border-color:var(--border);transform:none;}
+
+/* ── Schedule Quadrants (行程) ── */
+.task-wrap{padding:16px 20px 0;}
+.task-date{font-size:12px;color:var(--ink-muted);font-weight:500;margin-bottom:12px;}
+.section-divider{
+  display:flex;align-items:center;gap:10px;margin:20px 0 12px;font-size:13px;font-weight:700;color:var(--ink-muted);
+}
+.section-divider::before,.section-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.section-divider .divider-icon{font-size:16px;}
+.quad-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:auto;min-height:400px;}
+.quad-card{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow);
+}
+.quad-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px 8px;border-bottom:1px solid var(--border);
+}
+.quad-hd .qlabel{font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;}
+.quad-hd .qdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.quad-hd .qadd{
+  background:none;border:none;cursor:pointer;font-size:18px;
+  color:var(--ink-faint);transition:.12s;padding:0 2px;line-height:1;
+}
+.quad-hd .qadd:hover{color:var(--ink);transform:scale(1.15);}
+.quad-list{flex:1;overflow-y:auto;padding:8px 12px;display:flex;flex-direction:column;gap:4px;min-height:80px;}
+.quad-list:empty::after{content:'空';display:block;text-align:center;font-size:11px;color:var(--ink-faint);padding:20px 0;}
+.qitem{
+  display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:var(--radius-xs);
+  border:1px solid transparent;transition:.1s;cursor:pointer;
+}
+.qitem:hover{background:var(--bg);border-color:var(--border);}
+.qchk{
+  width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink-faint);
+  flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;transition:.12s;background:none;
+}
+.qchk.done{border-color:transparent;background:var(--ink);}
+.qchk.done::after{content:'✓';font-size:8px;color:#fff;font-weight:700;}
+.qtext{font-size:12px;line-height:1.5;flex:1;color:var(--ink);}
+.qtext.done{text-decoration:line-through;color:var(--ink-faint);}
+.qnote{font-size:10px;color:var(--ink-muted);display:block;margin-top:1px;}
+.qdel{opacity:0;background:none;border:none;cursor:pointer;color:var(--ink-faint);font-size:12px;transition:.1s;padding:0 2px;flex-shrink:0;}
+.qitem:hover .qdel{opacity:1;}
+.qdel:hover{color:var(--c-red);}
+.q1 .qdot{background:var(--c-rose);}.q1 .qlabel{color:var(--c-rose);}
+.q2 .qdot{background:var(--c-blue);}.q2 .qlabel{color:var(--c-blue);}
+.q3 .qdot{background:var(--c-orange);}.q3 .qlabel{color:var(--c-orange);}
+.q4 .qdot{background:var(--c-purple);}.q4 .qlabel{color:var(--c-purple);}
+
+/* ── Eisenhower Matrix (待分类) ── */
+.matrix-wrap{padding:0 20px 0;}
+.matrix-grid{
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:320px;
+}
+.mx-card{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.mx-hd{
+  padding:8px 12px 6px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.mx-hd .mxlabel{font-size:10px;font-weight:700;display:flex;align-items:center;gap:4px;}
+.mx-hd .mxadd{
+  background:none;border:none;cursor:pointer;font-size:14px;
+  color:var(--ink-faint);transition:.12s;padding:0 2px;line-height:1;
+}
+.mx-hd .mxadd:hover{color:var(--ink);}
+.mx-list{flex:1;overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:3px;}
+.mx-list:empty::after{content:'空';display:block;text-align:center;font-size:10px;color:var(--ink-faint);padding:10px 0;}
+.mx-item{
+  display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:6px;
+  border:1px solid transparent;transition:.1s;
+}
+.mx-item:hover{background:var(--bg);border-color:var(--border);}
+.mx-item .mxt{font-size:11px;line-height:1.4;flex:1;color:var(--ink);}
+.mx-item .mxgo{
+  opacity:0;background:none;border:none;cursor:pointer;font-size:11px;
+  color:var(--ink-muted);transition:.1s;padding:1px 4px;border-radius:4px;flex-shrink:0;
+  white-space:nowrap;
+}
+.mx-item:hover .mxgo{opacity:1;}
+.mx-item .mxgo:hover{background:var(--ink);color:#fff;}
+.mx-del{opacity:0;background:none;border:none;cursor:pointer;color:var(--ink-faint);font-size:10px;transition:.1s;padding:0 2px;flex-shrink:0;}
+.mx-item:hover .mx-del{opacity:1;}
+.mx-del:hover{color:var(--c-red);}
+.m1 .mxdot{background:var(--c-rose);}.m1 .mxlabel{color:var(--c-rose);}
+.m2 .mxdot{background:var(--c-blue);}.m2 .mxlabel{color:var(--c-blue);}
+.m3 .mxdot{background:var(--c-purple);}.m3 .mxlabel{color:var(--c-purple);}
+.m4 .mxdot{background:var(--c-orange);}.m4 .mxlabel{color:var(--c-orange);}
+
+/* ── Move to schedule picker ── */
+.move-picker{
+  display:none;position:absolute;z-index:10;background:var(--surface);
+  border:1.5px solid var(--ink);border-radius:var(--radius-xs);
+  padding:4px;box-shadow:var(--shadow-lg);width:160px;
+}
+.move-picker.show{display:block;}
+.move-picker button{
+  display:block;width:100%;text-align:left;padding:8px 10px;border:none;
+  background:none;font-size:12px;font-weight:500;cursor:pointer;
+  border-radius:6px;transition:.05s;font-family:'Noto Sans SC',sans-serif;color:var(--ink);
+}
+.move-picker button:hover{background:var(--bg);}
+.move-picker .mp-h{font-size:10px;font-weight:700;color:var(--ink-muted);padding:4px 10px 2px;text-transform:uppercase;letter-spacing:.5px;}
+
+/* ── Money ── */
+.money-wrap{padding:20px 20px 0;}
+.month-bar{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;
+}
+.month-nav{display:flex;align-items:center;gap:12px;}
+.month-nav button{
+  width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);
+  background:var(--surface);cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;color:var(--ink-muted);
+  transition:.12s;
+}
+.month-nav button:hover{border-color:var(--ink);color:var(--ink);}
+.month-label{font-size:14px;font-weight:700;}
+.summary-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;
+}
+.summary-card{
+  background:var(--bg);border-radius:var(--radius-sm);padding:14px 16px;
+}
+.summary-card .slabel{font-size:11px;color:var(--ink-muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px;}
+.summary-card .svalue{font-size:24px;font-weight:900;margin-top:4px;}
+.summary-card .svalue.out{color:var(--c-rose);}
+.summary-card .svalue.in{color:var(--c-green);}
+.summary-card .scount{font-size:12px;color:var(--ink-muted);margin-top:2px;}
+.goal-section{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.goal-card{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:14px 16px;cursor:pointer;transition:.1s;
+}
+.goal-card:hover{border-color:var(--ink);}
+.goal-card .ghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.goal-card .glabel{font-size:11px;font-weight:600;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.5px;}
+.goal-card .gval{font-size:13px;font-weight:700;}
+.goal-card .gval.over{color:var(--c-red);}
+.goal-card .gbar{height:6px;background:var(--bg);border-radius:4px;overflow:hidden;}
+.goal-card .gfill{height:100%;border-radius:4px;transition:width .4s;}
+.goal-card .gfill.ok{background:var(--c-blue);}
+.goal-card .gfill.warn{background:var(--c-orange);}
+.goal-card .gfill.over{background:var(--c-red);}
+.goal-card .gsub{font-size:10px;color:var(--ink-faint);margin-top:4px;}
+.tx-list{display:flex;flex-direction:column;gap:8px;padding-bottom:20px;}
+.tx-empty{text-align:center;padding:40px 0;color:var(--ink-faint);font-size:14px;}
+.tx-date-h{font-size:11px;font-weight:700;color:var(--ink-muted);padding:8px 0 4px;text-transform:uppercase;letter-spacing:.5px;}
+.tx-item{
+  display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);cursor:pointer;transition:.1s;
+}
+.tx-item:hover{border-color:var(--ink);}
+.tx-icon{
+  width:40px;height:40px;border-radius:var(--radius-xs);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.tx-info{flex:1;min-width:0;}
+.tx-name{font-size:14px;font-weight:700;}
+.tx-desc{font-size:11px;color:var(--ink-muted);margin-top:2px;}
+.tx-r{text-align:right;flex-shrink:0;}
+.tx-amt{font-size:15px;font-weight:800;}
+.tx-amt.out{color:var(--c-rose);}
+.tx-amt.in{color:var(--c-green);}
+.tx-src{font-size:10px;color:var(--ink-muted);margin-top:2px;}
+
+/* ── Countdown & Anniversary ── */
+.cd-wrap{padding:24px 20px 0;}
+.cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.cd-card{
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:16px;box-shadow:var(--shadow);
+}
+.cd-card .cd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;}
+.cd-card .cd-left{flex:1;min-width:0;}
+.cd-card .cd-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cd-card .cd-type{
+  font-size:9px;padding:1px 8px;border-radius:20px;font-weight:600;flex-shrink:0;
+}
+.cd-card .cd-type.future{background:var(--bg);color:var(--ink-muted);}
+.cd-card .cd-type.past{background:var(--bg);color:var(--c-red);}
+.cd-card .cd-date{font-size:10px;color:var(--ink-muted);margin-top:2px;}
+.cd-card .cd-num{
+  font-family:'Inter','Noto Sans SC',sans-serif;font-size:36px;font-weight:900;
+  line-height:1;margin-top:8px;
+}
+.cd-card .cd-num span{font-size:12px;font-weight:400;color:var(--ink-muted);margin-left:2px;}
+.cd-card .cd-sub{font-size:10px;color:var(--ink-muted);margin-top:2px;font-weight:500;}
+.cd-card .cd-del{
+  border:none;background:none;cursor:pointer;
+  font-size:14px;color:var(--ink-faint);padding:2px;transition:.1s;flex-shrink:0;
+}
+.cd-card .cd-del:hover{color:var(--c-red);}
+.cd-empty{text-align:center;padding:60px 0;color:var(--ink-faint);font-size:14px;}
+
+/* ── Notes ── */
+.note-wrap{padding:24px 20px 0;}
+.note-grid{display:grid;gap:10px;}
+.note-card{
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:16px;box-shadow:var(--shadow);cursor:pointer;transition:.1s;
+}
+.note-card:hover{border-color:var(--ink);}
+.note-card .note-title{font-size:15px;font-weight:700;margin-bottom:4px;word-break:break-word;}
+.note-card .note-body{font-size:13px;line-height:1.6;color:var(--ink-dim);word-break:break-word;white-space:pre-wrap;}
+.note-card .note-time{font-size:11px;color:var(--ink-muted);margin-top:10px;display:flex;align-items:center;gap:8px;}
+.note-card .note-del{
+  background:none;border:none;cursor:pointer;color:var(--ink-faint);
+  font-size:14px;transition:.1s;padding:2px;margin-left:auto;
+}
+.note-card .note-del:hover{color:var(--c-red);}
+.note-empty{text-align:center;padding:60px 0;color:var(--ink-faint);font-size:14px;}
+
+/* ── Note Categories ── */
+.cat-wrap{padding:24px 20px 0;}
+.cat-banner{font-size:11px;color:var(--ink-muted);margin-bottom:16px;font-weight:500;}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.cat-card{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:20px 16px;cursor:pointer;transition:.15s;text-align:left;
+  box-shadow:var(--shadow);
+}
+.cat-card:hover{border-color:var(--ink);box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+.cat-card:active{transform:scale(.97);}
+.cat-card .cat-emoji{font-size:32px;margin-bottom:8px;}
+.cat-card .cat-name{font-size:14px;font-weight:700;}
+.cat-card .cat-count{font-size:11px;color:var(--ink-muted);margin-top:4px;}
+.cat-card .cat-del{
+  float:right;border:none;background:none;cursor:pointer;font-size:14px;
+  color:var(--ink-faint);padding:4px;transition:.1s;margin:-4px;
+}
+.cat-card .cat-del:hover{color:var(--c-red);}
+.cat-add-card{
+  background:var(--bg);border:1.5px dashed var(--border);border-radius:var(--radius);
+  padding:20px 16px;cursor:pointer;transition:.15s;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+}
+.cat-add-card:hover{border-color:var(--ink-muted);}
+.cat-add-card .ca-icon{font-size:24px;color:var(--ink-muted);}
+.cat-add-card .ca-label{font-size:12px;color:var(--ink-muted);font-weight:500;}
+
+/* ── Emoji Picker ── */
+.emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:14px;}
+.emoji-btn{
+  width:100%;aspect-ratio:1;border:1.5px solid var(--border);border-radius:var(--radius-xs);
+  background:var(--bg);cursor:pointer;font-size:20px;display:flex;
+  align-items:center;justify-content:center;transition:.1s;padding:0;position:relative;
+}
+.emoji-btn:hover{border-color:var(--ink-muted);}
+.emoji-btn.active{border-color:var(--ink);background:var(--ink);}
+.emoji-btn.active::after{content:'✓';position:absolute;font-size:8px;color:#fff;font-weight:700;margin-top:18px;}
+
+/* ── Fab ── */
+.fab{
+  position:fixed;bottom:calc(var(--nav-h) + 20px);right:50%;
+  transform:translateX(calc(250px - 20px));width:52px;height:52px;
+  border-radius:50%;border:none;background:var(--ink);color:#fff;
+  font-size:24px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.2);
+  display:flex;align-items:center;justify-content:center;
+  transition:.15s;z-index:90;
+}
+.fab:hover{transform:translateX(calc(250px - 20px)) scale(1.08);}
+.fab:active{transform:translateX(calc(250px - 20px)) scale(.92);}
+
+/* ── Modal ── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);
+  z-index:200;align-items:flex-end;justify-content:center;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--surface);border-radius:var(--radius) var(--radius) 0 0;
+  padding:24px 20px 32px;width:100%;max-width:500px;
+  animation:slideUp .2s cubic-bezier(.34,1.56,.64,1);
+  max-height:85vh;overflow-y:auto;
+}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-handle{width:36px;height:4px;background:var(--border);border-radius:4px;margin:0 auto 16px;}
+.modal-title{font-size:18px;font-weight:900;margin-bottom:16px;}
+.modal label{font-size:11px;font-weight:600;color:var(--ink-muted);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;}
+.modal input,.modal textarea{
+  width:100%;border:1.5px solid var(--border);border-radius:var(--radius-xs);
+  padding:10px 14px;font-size:14px;font-family:'Noto Sans SC',sans-serif;
+  background:var(--bg);color:var(--ink);outline:none;margin-bottom:14px;resize:none;
+  transition:.15s;
+}
+.modal input:focus,.modal textarea:focus{border-color:var(--ink);}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:6px;}
+.btn-cancel{
+  background:none;border:1.5px solid var(--border);border-radius:var(--radius-xs);
+  padding:10px 20px;font-size:13px;cursor:pointer;color:var(--ink-muted);
+  font-family:'Noto Sans SC',sans-serif;transition:.12s;
+}
+.btn-cancel:hover{background:var(--bg);}
+.btn-save{
+  background:var(--ink);color:#fff;border:none;border-radius:var(--radius-xs);
+  padding:10px 24px;font-size:13px;cursor:pointer;font-weight:600;
+  font-family:'Noto Sans SC',sans-serif;transition:.12s;
+}
+.btn-save:hover{opacity:.85;}
+.modal .type-toggle{display:flex;gap:8px;margin-bottom:14px;}
+.modal .type-btn{
+  flex:1;padding:10px;border-radius:var(--radius-xs);
+  border:1.5px solid var(--border);background:var(--bg);
+  font-size:13px;font-weight:600;cursor:pointer;transition:.12s;
+  font-family:'Noto Sans SC',sans-serif;
+}
+.modal .type-btn.active{border-color:var(--ink);background:var(--ink);color:#fff;}
+.modal .tags-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.modal .tag-btn{
+  padding:6px 14px;border-radius:20px;border:1.5px solid var(--border);
+  background:var(--bg);font-size:12px;font-weight:500;cursor:pointer;
+  transition:.12s;font-family:'Noto Sans SC',sans-serif;color:var(--ink);
+}
+.modal .tag-btn.active{border-color:var(--ink);background:var(--ink);color:#fff;}
+.modal .source-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;}
+.modal .source-btn{
+  padding:10px;border-radius:var(--radius-xs);
+  border:1.5px solid var(--border);background:var(--bg);
+  font-size:12px;font-weight:500;cursor:pointer;transition:.12s;
+  font-family:'Noto Sans SC',sans-serif;color:var(--ink);text-align:center;
+}
+.modal .source-btn.active{border-color:var(--ink);background:var(--ink);color:#fff;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- Header -->
+  <div class="header">
+    <button class="header-back hidden" id="headerBack" onclick="goDashboard()">←</button>
+    <div class="header-title" id="headerTitle">🧰 功能库</div>
+  </div>
+
+  <!-- ════════════ DASHBOARD ════════════ -->
+  <div class="view active" id="view-dash">
+    <div class="dash">
+      <div class="dash-greeting" id="dashGreeting">
+        👋 你好
+        <small id="dashDate">今天 · 充实的一天</small>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card" onclick="navTo('tasks')">
+          <div class="card-icon">⚔️</div>
+          <div class="card-title">任务四象限</div>
+          <div class="card-desc">待分类 → 行程 · 每日管理</div>
+        </div>
+        <div class="dash-card" onclick="navTo('money')">
+          <div class="card-icon">🪙</div>
+          <div class="card-title">小账本</div>
+          <div class="card-desc">记账统计 · 分类管理</div>
+        </div>
+        <div class="dash-card" onclick="navTo('countdown')">
+          <div class="card-icon">🌸</div>
+          <div class="card-title">倒计时</div>
+          <div class="card-desc">纪念日 · 重要日子</div>
+        </div>
+        <div class="dash-card" onclick="navTo('notes')">
+          <div class="card-icon">📜</div>
+          <div class="card-title">备忘录</div>
+          <div class="card-desc">快收藏 · 灵感收集</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ TASKS ════════════ -->
+  <div class="view" id="view-tasks">
+    <div class="task-wrap">
+      <div class="task-date" id="taskDate"></div>
+
+      <!-- 行程 -->
+      <div class="quad-grid">
+        <div class="quad-card q2" id="card-q2">
+          <div class="quad-hd"><div class="qlabel"><span class="qdot"></span>每日必做</div><button class="qadd" onclick="openTaskModal('q2')">＋</button></div>
+          <div class="quad-list" id="list-q2"></div>
+        </div>
+        <div class="quad-card q1" id="card-q1">
+          <div class="quad-hd"><div class="qlabel"><span class="qdot"></span>今日待办</div><button class="qadd" onclick="openTaskModal('q1')">＋</button></div>
+          <div class="quad-list" id="list-q1"></div>
+        </div>
+        <div class="quad-card q3" id="card-q3">
+          <div class="quad-hd"><div class="qlabel"><span class="qdot"></span>这周待办</div><button class="qadd" onclick="openTaskModal('q3')">＋</button></div>
+          <div class="quad-list" id="list-q3"></div>
+        </div>
+        <div class="quad-card q4" id="card-q4">
+          <div class="quad-hd"><div class="qlabel"><span class="qdot"></span>这个月待办</div><button class="qadd" onclick="openTaskModal('q4')">＋</button></div>
+          <div class="quad-list" id="list-q4"></div>
+        </div>
+      </div>
+
+      <!-- 分隔线 -->
+      <div class="section-divider"><span class="divider-icon">✨</span> 待分类 · 先放入四象限 <span class="divider-icon">✨</span></div>
+
+      <!-- 四象限矩阵 -->
+      <div class="matrix-wrap">
+        <div class="matrix-grid">
+          <div class="mx-card m2">
+            <div class="mx-hd"><div class="mxlabel"><span class="mxdot" style="display:inline-block;width:6px;height:6px;border-radius:50%;"></span>重要不紧急</div><button class="mxadd" onclick="openMatrixModal('m2')">＋</button></div>
+            <div class="mx-list" id="mlist-m2"></div>
+          </div>
+          <div class="mx-card m1">
+            <div class="mx-hd"><div class="mxlabel"><span class="mxdot" style="display:inline-block;width:6px;height:6px;border-radius:50%;"></span>重要且紧急</div><button class="mxadd" onclick="openMatrixModal('m1')">＋</button></div>
+            <div class="mx-list" id="mlist-m1"></div>
+          </div>
+          <div class="mx-card m3">
+            <div class="mx-hd"><div class="mxlabel"><span class="mxdot" style="display:inline-block;width:6px;height:6px;border-radius:50%;"></span>不重要也不紧急</div><button class="mxadd" onclick="openMatrixModal('m3')">＋</button></div>
+            <div class="mx-list" id="mlist-m3"></div>
+          </div>
+          <div class="mx-card m4">
+            <div class="mx-hd"><div class="mxlabel"><span class="mxdot" style="display:inline-block;width:6px;height:6px;border-radius:50%;"></span>紧急不重要</div><button class="mxadd" onclick="openMatrixModal('m4')">＋</button></div>
+            <div class="mx-list" id="mlist-m4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ MONEY ════════════ -->
+  <div class="view" id="view-money">
+    <div class="money-wrap">
+      <div class="month-bar">
+        <div class="month-label" id="moneyMonth"></div>
+        <div class="month-nav">
+          <button onclick="changeMonth(-1)">‹</button>
+          <button onclick="changeMonth(1)">›</button>
+        </div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-card"><div class="slabel">💸 支出</div><div class="svalue out" id="sumOut">¥0</div><div class="scount" id="sumOutCount">0笔</div></div>
+        <div class="summary-card"><div class="slabel">💰 收入</div><div class="svalue in" id="sumIn">¥0</div><div class="scount" id="sumInCount">0笔</div></div>
+      </div>
+      <div class="goal-section">
+        <div class="goal-card" onclick="setBudget()">
+          <div class="ghead"><span class="glabel">📊 本月预算</span><span class="gval" id="budgetVal">¥0 / ¥0</span></div>
+          <div class="gbar"><div class="gfill" id="budgetBar" style="width:0%"></div></div>
+          <div class="gsub" id="budgetSub">点击设置预算</div>
+        </div>
+        <div class="goal-card" onclick="setSaving()">
+          <div class="ghead"><span class="glabel">🎯 储蓄目标</span><span class="gval" id="savingVal">¥0 / ¥0</span></div>
+          <div class="gbar"><div class="gfill ok" id="savingBar" style="width:0%"></div></div>
+          <div class="gsub" id="savingSub">点击设置目标</div>
+        </div>
+      </div>
+      <div class="tx-list" id="txList"></div>
+    </div>
+  </div>
+
+  <!-- ════════════ COUNTDOWN ════════════ -->
+  <div class="view" id="view-countdown">
+    <div class="cd-wrap">
+      <div class="cd-grid" id="cdGrid"></div>
+      <div class="cd-empty" id="cdEmpty">🌸 还没有倒计时<br>点击下方 + 添加</div>
+    </div>
+  </div>
+
+  <!-- ════════════ NOTES ════════════ -->
+  <div class="view" id="view-notes">
+    <!-- 分类视图 -->
+    <div class="cat-wrap" id="catView">
+      <div class="cat-banner">🗂️ 选择分类 · 管理你的收藏</div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+    <!-- 分类内笔记视图 -->
+    <div class="note-wrap" id="noteView" style="display:none;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <button class="header-back" onclick="backToCategories()" style="position:static;">←</button>
+        <span class="header-title" id="noteCatTitle" style="font-size:16px;font-weight:700;border:none;padding:0;"></span>
+      </div>
+      <div class="note-grid" id="noteGrid"></div>
+      <div class="note-empty" id="noteEmpty" style="display:none;">📜 这个分类还没有笔记<br>点击下方 + 添加</div>
+    </div>
+  </div>
+
+  <!-- FAB -->
+  <button class="fab" id="fab" onclick="onFab()">＋</button>
+
+  <!-- Nav -->
+  <div class="nav">
+    <button class="nav-btn active" data-view="dash" onclick="navTo('dash')"><span class="nav-icon">🏯</span><span class="nav-label">首页</span></button>
+    <button class="nav-btn" data-view="tasks" onclick="navTo('tasks')"><span class="nav-icon">⚔️</span><span class="nav-label">四象限</span></button>
+    <button class="nav-btn" data-view="money" onclick="navTo('money')"><span class="nav-icon">🪙</span><span class="nav-label">账本</span></button>
+    <button class="nav-btn" data-view="countdown" onclick="navTo('countdown')"><span class="nav-icon">🌸</span><span class="nav-label">倒计时</span></button>
+    <button class="nav-btn" data-view="notes" onclick="navTo('notes')"><span class="nav-icon">📜</span><span class="nav-label">备忘录</span></button>
+  </div>
+</div>
+
+<!-- ════ Schedule Task Add Modal ════ -->
+<div class="modal-overlay" id="modal-task">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="taskModalTitle">添加任务</div>
+    <label>任务内容</label>
+    <input type="text" id="taskInput" placeholder="输入任务…" onkeydown="if(event.key==='Enter')saveTask()">
+    <label>备注（可选）</label>
+    <textarea id="taskNote" rows="2" placeholder="添加备注…"></textarea>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-task')">取消</button>
+      <button class="btn-save" onclick="saveTask()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ Matrix Task Add Modal ════ -->
+<div class="modal-overlay" id="modal-matrix">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="matrixModalTitle">✨ 添加到待分类</div>
+    <label>任务内容</label>
+    <input type="text" id="matrixInput" placeholder="输入任务…" onkeydown="if(event.key==='Enter')saveMatrixTask()">
+    <label>备注（可选）</label>
+    <textarea id="matrixNote" rows="2" placeholder="添加备注…"></textarea>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-matrix')">取消</button>
+      <button class="btn-save" onclick="saveMatrixTask()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ Money Add Modal ════ -->
+<div class="modal-overlay" id="modal-money">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="moneyModalTitle">添加账单</div>
+    <div class="type-toggle">
+      <button class="type-btn active" id="typeOut" onclick="setTxType('out')">💸 支出</button>
+      <button class="type-btn" id="typeIn" onclick="setTxType('in')">💰 收入</button>
+    </div>
+    <label>金额</label>
+    <input type="number" id="moneyAmount" placeholder="0.00" step="0.01" min="0">
+    <label>商家 / 说明</label>
+    <input type="text" id="moneyName" placeholder="例：瑞幸咖啡">
+    <label>日期</label>
+    <input type="date" id="moneyDate">
+    <label>标签</label>
+    <div class="tags-grid" id="moneyTags"></div>
+    <label>支付方式</label>
+    <div class="source-grid" id="moneySources"></div>
+    <label>备注</label>
+    <input type="text" id="moneyNote" placeholder="（可选）">
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-money')">取消</button>
+      <button class="btn-save" onclick="saveTx()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ Countdown / Anniversary Add Modal ════ -->
+<div class="modal-overlay" id="modal-cd">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🌸 添加</div>
+    <label>选择图标</label>
+    <div class="emoji-grid" id="cdEmojiGrid"></div>
+    <div class="type-toggle" id="cdTypeToggle">
+      <button class="type-btn active" id="cdTypeFuture" onclick="setCdType('future')">🌸 倒计时</button>
+      <button class="type-btn" id="cdTypePast" onclick="setCdType('past')">🎉 纪念日</button>
+    </div>
+    <label>事件名称</label>
+    <input type="text" id="cdName" placeholder="例：春节 / 在一起的日子" onkeydown="if(event.key==='Enter')saveCd()">
+    <label id="cdDateLabel">目标日期</label>
+    <input type="date" id="cdDate">
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-cd')">取消</button>
+      <button class="btn-save" onclick="saveCd()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ Budget Set Modal ════ -->
+<div class="modal-overlay" id="modal-budget">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📊 设置本月预算</div>
+    <label>月度预算金额（元）</label>
+    <input type="number" id="budgetInput" placeholder="3000" step="100" min="0" onkeydown="if(event.key==='Enter')saveBudget()">
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-budget')">取消</button>
+      <button class="btn-save" onclick="saveBudget()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ Saving Set Modal ════ -->
+<div class="modal-overlay" id="modal-saving">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🎯 设置储蓄目标</div>
+    <label>目标金额（元）</label>
+    <input type="number" id="savingTarget" placeholder="10000" step="1000" min="0" onkeydown="if(event.key==='Enter')saveSaving()">
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-saving')">取消</button>
+      <button class="btn-save" onclick="saveSaving()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ Note Add/Edit Modal ════ -->
+<div class="modal-overlay" id="modal-note">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="noteModalTitle">✍️ 添加备忘录</div>
+    <label>标题</label>
+    <input type="text" id="noteTitle" placeholder="输入标题…" onkeydown="if(event.key==='Enter')document.getElementById('noteBody').focus()">
+    <label>正文</label>
+    <textarea id="noteBody" rows="5" placeholder="写点什么…&#10;收集灵感、有趣网站、生活新玩法…"></textarea>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-note')">取消</button>
+      <button class="btn-save" onclick="saveNote()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ Note Category Add Modal ════ -->
+<div class="modal-overlay" id="modal-cat">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🗂️ 新建分类</div>
+    <label>选择图标</label>
+    <div class="emoji-grid" id="emojiGrid"></div>
+    <label>分类名称</label>
+    <input type="text" id="catName" placeholder="例：网站收藏" onkeydown="if(event.key==='Enter')saveCat()">
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-cat')">取消</button>
+      <button class="btn-save" onclick="saveCat()">创建</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   STORAGE KEYS
+   ══════════════════════════════════════ */
+const KEY_TASKS = 'quadrant_tasks_v1';
+const KEY_MONEY = 'txData';
+const KEY_CD = 'toolbox_countdowns';
+const KEY_NOTES = 'toolbox_notes';
+const KEY_NOTE_CATS = 'toolbox_note_cats';
+const KEY_MATRIX = 'toolbox_matrix_v1';
+
+let currentView = 'dash';
+let currentQuad = null;
+let currentMatrixQuad = null;
+let moneyCurrentMonth = new Date().getMonth();
+let moneyCurrentYear = new Date().getFullYear();
+let editingTxId = null;
+let txCurrentType = 'out';
+let txCurrentTag = '';
+let txCurrentSource = '';
+let cdCurrentType = 'future';
+let currentNoteCategory = null; // null = showing categories, id = showing notes in that category
+
+const TAGS = ['🍜 餐饮','🚇 交通','🛍️ 购物','🎬 娱乐','🏥 医疗','📚 学习','🏠 居住','☕ 咖啡','💄 美妆','🐾 宠物','💼 工作','🎁 其他'];
+const SOURCES = ['💚 微信','💙 支付宝','💳 银行卡','💵 现金'];
+const QUAD_META = {q1:{label:'今日待办'},q2:{label:'每日必做'},q3:{label:'这周待办'},q4:{label:'这个月待办'}};
+const MATRIX_META = {m1:{label:'重要且紧急'},m2:{label:'重要不紧急'},m3:{label:'不重要也不紧急'},m4:{label:'紧急不重要'}};
+// Matrix → schedule mapping (recommended)
+const MATRIX_TO_SCHEDULE = {m1:'q1',m2:'q2',m3:'q4',m4:'q3'};
+
+/* ── Data ── */
+let tasks = JSON.parse(localStorage.getItem(KEY_TASKS) || '{"q1":[],"q2":[],"q3":[],"q4":[]}');
+let transactions = JSON.parse(localStorage.getItem(KEY_MONEY) || '[]');
+let countdowns = JSON.parse(localStorage.getItem(KEY_CD) || '[]');
+let notes = JSON.parse(localStorage.getItem(KEY_NOTES) || '[]');
+let noteCategories = JSON.parse(localStorage.getItem(KEY_NOTE_CATS) || '[]');
+let matrix = JSON.parse(localStorage.getItem(KEY_MATRIX) || '{"m1":[],"m2":[],"m3":[],"m4":[]}');
+
+function saveTasks(){localStorage.setItem(KEY_TASKS,JSON.stringify(tasks));}
+function saveMoney(){localStorage.setItem(KEY_MONEY,JSON.stringify(transactions));}
+function persistCd(){localStorage.setItem(KEY_CD,JSON.stringify(countdowns));}
+function saveNotes(){localStorage.setItem(KEY_NOTES,JSON.stringify(notes));}
+function saveNoteCats(){localStorage.setItem(KEY_NOTE_CATS,JSON.stringify(noteCategories));}
+function saveMatrix(){localStorage.setItem(KEY_MATRIX,JSON.stringify(matrix));}
+
+/* ── Navigation ── */
+const VIEW_TITLES = {dash:'🏯 功能库',tasks:'⚔️ 任务四象限',money:'🪙 小账本',countdown:'🌸 倒计时',notes:'📜 备忘录'};
+
+function navTo(view){
+  if(view===currentView) return;
+  currentView=view;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  document.getElementById('view-'+view).classList.add('active');
+  document.getElementById('headerTitle').textContent=VIEW_TITLES[view];
+  const back=document.getElementById('headerBack');
+  back.classList.toggle('hidden',view==='dash');
+  const fab=document.getElementById('fab');
+  fab.style.display=view==='dash'?'none':'flex';
+  if(view==='tasks'){setTaskDate();renderTasksAll();}
+  if(view==='money'){updateMoneyHeader();renderMoney();}
+  if(view==='countdown')renderCd();
+  if(view==='notes')renderNotes();
+}
+
+function goDashboard(){navTo('dash');}
+
+/* ── Init ── */
+function init(){
+  setDashDate();
+  setTaskDate();
+  renderTasksAll();
+  updateMoneyHeader();
+  renderMoney();
+  renderCd();
+  renderNotes();
+  initMoneyForm();
+}
+init();
+
+/* ── Dashboard ── */
+function setDashDate(){
+  const d=new Date();const days=['日','一','二','三','四','五','六'];
+  const h=d.getHours();
+  let greet='你好';
+  if(h<6)greet='🌙 夜深了';
+  else if(h<9)greet='🌅 早上好';
+  else if(h<12)greet='🌞 上午好';
+  else if(h<14)greet='☀️ 中午好';
+  else if(h<18)greet='🌤 下午好';
+  else if(h<22)greet='🌆 晚上好';
+  else greet='🌙 夜深了';
+  document.getElementById('dashGreeting').innerHTML=`${greet}<small>${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 · 星期${days[d.getDay()]}</small>`;
+}
+
+/* ══════════════════════════════════════
+   SCHEDULE TASKS (行程)
+   ══════════════════════════════════════ */
+function setTaskDate(){
+  const d=new Date();const days=['日','一','二','三','四','五','六'];
+  document.getElementById('taskDate').textContent=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 · 星期${days[d.getDay()]}`;
+}
+function renderTasksAll(){renderScheduleTasks();renderMatrixTasks();}
+function renderScheduleTasks(){['q1','q2','q3','q4'].forEach(q=>renderTaskList(q));}
+function renderTaskList(q){
+  const el=document.getElementById('list-'+q);el.innerHTML='';
+  tasks[q].forEach((t,i)=>{
+    const item=document.createElement('div');item.className='qitem';
+    item.innerHTML=`
+      <button class="qchk ${t.done?'done':''}" onclick="toggleTask('${q}',${i})"></button>
+      <span class="qtext ${t.done?'done':''}">${esc(t.text)}${t.note?'<span class="qnote">'+esc(t.note)+'</span>':''}</span>
+      <button class="qdel" onclick="delTask('${q}',${i})">✕</button>`;
+    el.appendChild(item);
+  });
+}
+function toggleTask(q,i){tasks[q][i].done=!tasks[q][i].done;saveTasks();renderTaskList(q);}
+function delTask(q,i){tasks[q].splice(i,1);saveTasks();renderTaskList(q);}
+function openTaskModal(q){
+  currentQuad=q;
+  document.getElementById('taskModalTitle').textContent='添加 · '+QUAD_META[q].label;
+  document.getElementById('taskInput').value='';document.getElementById('taskNote').value='';
+  document.getElementById('modal-task').classList.add('open');
+  setTimeout(()=>document.getElementById('taskInput').focus(),80);
+}
+function saveTask(){
+  const text=document.getElementById('taskInput').value.trim();
+  if(!text)return;
+  tasks[currentQuad].push({text,note:document.getElementById('taskNote').value.trim(),done:false});
+  saveTasks();renderTaskList(currentQuad);closeModal('modal-task');
+}
+
+/* ══════════════════════════════════════
+   EISENHOWER MATRIX (待分类)
+   ══════════════════════════════════════ */
+function renderMatrixTasks(){['m1','m2','m3','m4'].forEach(m=>renderMatrixList(m));}
+function renderMatrixList(m){
+  const el=document.getElementById('mlist-'+m);if(!el)return;
+  el.innerHTML='';
+  matrix[m].forEach((t,i)=>{
+    const item=document.createElement('div');item.className='mx-item';
+    item.innerHTML=`
+      <span class="mxt">${esc(t.text)}${t.note?' <span style="color:var(--ink-faint);font-size:10px">· '+esc(t.note)+'</span>':''}</span>
+      <button class="mxgo" onclick="moveToSchedule('${m}',${i},event)" title="加入行程">→</button>
+      <button class="mx-del" onclick="delMatrixTask('${m}',${i})">✕</button>`;
+    el.appendChild(item);
+  });
+}
+function openMatrixModal(m){
+  currentMatrixQuad=m;
+  document.getElementById('matrixModalTitle').textContent='📥 添加到 · '+MATRIX_META[m].label;
+  document.getElementById('matrixInput').value='';document.getElementById('matrixNote').value='';
+  document.getElementById('modal-matrix').classList.add('open');
+  setTimeout(()=>document.getElementById('matrixInput').focus(),80);
+}
+function saveMatrixTask(){
+  const text=document.getElementById('matrixInput').value.trim();
+  if(!text)return;
+  matrix[currentMatrixQuad].push({text,note:document.getElementById('matrixNote').value.trim()});
+  saveMatrix();renderMatrixList(currentMatrixQuad);closeModal('modal-matrix');
+}
+function delMatrixTask(m,i){
+  matrix[m].splice(i,1);saveMatrix();renderMatrixList(m);
+}
+
+function moveToSchedule(m,i,event){
+  event.stopPropagation();
+  const t=matrix[m][i];
+  const picker=document.createElement('div');
+  picker.className='move-picker show';
+  const rect=event.target.getBoundingClientRect();
+  const appRect=document.getElementById('app').getBoundingClientRect();
+  picker.style.position='fixed';
+  picker.style.top=Math.min(rect.bottom+4,window.innerHeight-220)+'px';
+  picker.style.left=Math.max(8,Math.min(rect.left-60,appRect.width-168))+'px';
+  picker.style.zIndex=300;
+
+  let html='<div class="mp-h">📥 移动到行程</div>';
+  Object.entries(QUAD_META).forEach(([q,meta])=>{
+    const isRecommended=MATRIX_TO_SCHEDULE[m]===q;
+    html+=`<button onclick="confirmMove('${m}',${i},'${q}')">${isRecommended?'★ ':''}${meta.label}</button>`;
+  });
+  picker.innerHTML=html;
+
+  // Close on click outside
+  const close=function(e){if(!picker.contains(e.target)&&e.target!==event.target){picker.remove();document.removeEventListener('click',close);}};
+  setTimeout(()=>document.addEventListener('click',close),10);
+
+  // Remove existing pickers
+  document.querySelectorAll('.move-picker').forEach(p=>p.remove());
+  document.body.appendChild(picker);
+}
+
+function confirmMove(m,i,q){
+  const t=matrix[m][i];
+  tasks[q].push({text:t.text,note:t.note||'',done:false});
+  matrix[m].splice(i,1);
+  saveTasks();saveMatrix();renderTasksAll();
+  document.querySelectorAll('.move-picker').forEach(p=>p.remove());
+  showToast('→ 已加入 '+QUAD_META[q].label);
+}
+
+/* ══════════════════════════════════════
+   MONEY
+   ══════════════════════════════════════ */
+function initMoneyForm(){
+  const tg=document.getElementById('moneyTags');tg.innerHTML='';
+  TAGS.forEach(t=>{
+    const b=document.createElement('button');b.className='tag-btn';b.textContent=t;
+    b.dataset.tag=t;b.onclick=()=>{tg.querySelectorAll('.tag-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');txCurrentTag=t;};
+    tg.appendChild(b);
+  });
+  const src=document.getElementById('moneySources');src.innerHTML='';
+  SOURCES.forEach(s=>{
+    const b=document.createElement('button');b.className='source-btn';b.textContent=s;
+    b.dataset.source=s;b.onclick=()=>{src.querySelectorAll('.source-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');txCurrentSource=s;};
+    src.appendChild(b);
+  });
+}
+function getMonthTxs(){return transactions.filter(t=>{const d=new Date(t.date);return d.getMonth()===moneyCurrentMonth&&d.getFullYear()===moneyCurrentYear;});}
+function fmt(n){return '¥'+parseFloat(n).toFixed(2);}
+function updateMoneyHeader(){
+  const ms=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  document.getElementById('moneyMonth').textContent=moneyCurrentYear+'年 '+ms[moneyCurrentMonth];
+}
+function renderMoney(){
+  const txs=getMonthTxs();
+  const out=txs.filter(t=>t.type==='out');const inc=txs.filter(t=>t.type==='in');
+  const outSum=out.reduce((s,t)=>s+parseFloat(t.amount),0);
+  const inSum=inc.reduce((s,t)=>s+parseFloat(t.amount),0);
+  document.getElementById('sumOut').textContent=fmt(outSum);
+  document.getElementById('sumIn').textContent=fmt(inSum);
+  document.getElementById('sumOutCount').textContent=out.length+'笔';
+  document.getElementById('sumInCount').textContent=inc.length+'笔';
+
+  const sorted=txs.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const el=document.getElementById('txList');
+  if(!sorted.length){
+    el.innerHTML='<div class="tx-empty">🌸 本月还没有账单</div>';return;
+  }
+  const groups={};
+  sorted.forEach(t=>{if(!groups[t.date])groups[t.date]=[];groups[t.date].push(t);});
+  let html='';
+  Object.keys(groups).sort((a,b)=>new Date(b)-new Date(a)).forEach(date=>{
+    const d=new Date(date);const days=['周日','周一','周二','周三','周四','周五','周六'];
+    html+='<div class="tx-date-h">'+date+' '+days[d.getDay()]+'</div>';
+    groups[date].forEach(t=>{
+      const color=t.tag?TAG_COLORS[t.tag]||'#999':'#999';
+      html+=`<div class="tx-item" onclick="editTx('${t.id}')">
+        <div class="tx-icon" style="background:${color}15">${t.tag?t.tag.split(' ')[0]:'💳'}</div>
+        <div class="tx-info"><div class="tx-name">${esc(t.name||'未命名')}</div>
+          <div class="tx-desc">${esc(t.note||'')}</div>
+        </div>
+        <div class="tx-r"><div class="tx-amt ${t.type}">${t.type==='out'?'-':'+'}${fmt(t.amount)}</div>
+        <div class="tx-src">${t.source||''}</div></div>
+      </div>`;
+    });
+  });
+  el.innerHTML=html;
+  renderGoals();
+}
+function changeMonth(d){
+  moneyCurrentMonth+=d;
+  if(moneyCurrentMonth>11){moneyCurrentMonth=0;moneyCurrentYear++;}
+  if(moneyCurrentMonth<0){moneyCurrentMonth=11;moneyCurrentYear--;}
+  updateMoneyHeader();renderMoney();
+}
+function openMoneyModal(){
+  editingTxId=null;
+  document.getElementById('moneyModalTitle').textContent='🪙 添加账单';
+  document.getElementById('moneyAmount').value='';
+  document.getElementById('moneyName').value='';
+  document.getElementById('moneyDate').value=new Date().toISOString().slice(0,10);
+  document.getElementById('moneyNote').value='';
+  document.querySelectorAll('#moneyTags .tag-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('#moneySources .source-btn').forEach(b=>b.classList.remove('active'));
+  txCurrentType='out';txCurrentTag='';txCurrentSource='';
+  document.getElementById('typeOut').classList.add('active');
+  document.getElementById('typeIn').classList.remove('active');
+  document.getElementById('modal-money').classList.add('open');
+}
+function setTxType(t){txCurrentType=t;document.getElementById('typeOut').classList.toggle('active',t==='out');document.getElementById('typeIn').classList.toggle('active',t==='in');}
+function saveTx(){
+  const amount=parseFloat(document.getElementById('moneyAmount').value);
+  const name=document.getElementById('moneyName').value.trim();
+  const date=document.getElementById('moneyDate').value;
+  if(!amount||amount<=0){showToast('请输入有效金额');return;}
+  if(!name){showToast('请填写商家/说明');return;}
+  if(!date){showToast('请选择日期');return;}
+  const tx={
+    id:editingTxId||Date.now().toString(),amount,name,date,
+    type:txCurrentType,tag:txCurrentTag,source:txCurrentSource,
+    note:document.getElementById('moneyNote').value,desc:''
+  };
+  if(editingTxId){const idx=transactions.findIndex(t=>t.id===editingTxId);transactions[idx]=tx;}
+  else transactions.unshift(tx);
+  saveMoney();closeModal('modal-money');updateMoneyHeader();renderMoney();
+}
+function editTx(id){
+  const t=transactions.find(x=>x.id===id);if(!t)return;
+  editingTxId=id;
+  document.getElementById('moneyModalTitle').textContent='🪙 编辑账单';
+  document.getElementById('moneyAmount').value=t.amount;
+  document.getElementById('moneyName').value=t.name||'';
+  document.getElementById('moneyDate').value=t.date;
+  document.getElementById('moneyNote').value=t.note||'';
+  txCurrentType=t.type||'out';txCurrentTag=t.tag||'';txCurrentSource=t.source||'';
+  document.getElementById('typeOut').classList.toggle('active',txCurrentType==='out');
+  document.getElementById('typeIn').classList.toggle('active',txCurrentType==='in');
+  document.querySelectorAll('#moneyTags .tag-btn').forEach(b=>b.classList.toggle('active',b.dataset.tag===t.tag));
+  document.querySelectorAll('#moneySources .source-btn').forEach(b=>b.classList.toggle('active',b.dataset.source===t.source));
+  document.getElementById('modal-money').classList.add('open');
+}
+
+/* ── Budget & Savings ── */
+let moneyBudget = parseFloat(localStorage.getItem('toolbox_budget') || '0');
+let moneySavingTarget = parseFloat(localStorage.getItem('toolbox_saving_target') || '0');
+
+function renderGoals(){
+  const curMonth=document.getElementById('sumOut').textContent;
+  const spent=parseFloat(document.getElementById('sumOut').textContent.replace('¥',''))||0;
+
+  // Budget
+  const bEl=document.getElementById('budgetVal');
+  const bBar=document.getElementById('budgetBar');
+  const bSub=document.getElementById('budgetSub');
+  if(moneyBudget>0){
+    const pct=Math.min(spent/moneyBudget*100,100);
+    bEl.textContent='¥'+spent.toFixed(0)+' / ¥'+moneyBudget.toFixed(0);
+    bEl.className='gval'+(spent>moneyBudget?' over':'');
+    bBar.style.width=pct+'%';
+    bBar.className='gfill'+(pct>=90?' over':pct>=70?' warn':' ok');
+    bSub.textContent=(spent>moneyBudget?'已超出 ¥'+(spent-moneyBudget).toFixed(0):'剩余 ¥'+(moneyBudget-spent).toFixed(0));
+  } else {
+    bEl.textContent='¥'+spent.toFixed(0)+' / ¥ --';
+    bEl.className='gval';
+    bBar.style.width='0%';
+    bSub.textContent='点击设置预算';
+  }
+
+  // Saving
+  const sEl=document.getElementById('savingVal');
+  const sBar=document.getElementById('savingBar');
+  const sSub=document.getElementById('savingSub');
+  if(moneySavingTarget>0){
+    const saved=Math.max(0,parseFloat(document.getElementById('sumIn').textContent.replace('¥',''))-spent);
+    const pct=Math.min(saved/moneySavingTarget*100,100);
+    sEl.textContent='¥'+saved.toFixed(0)+' / ¥'+moneySavingTarget.toFixed(0);
+    sBar.style.width=pct+'%';
+    sSub.textContent=(pct>=100?'🎉 目标达成！已完成 ':'进度 ')+pct.toFixed(0)+'%';
+  } else {
+    sEl.textContent='¥0 / ¥ --';
+    sBar.style.width='0%';
+    sSub.textContent='点击设置目标';
+  }
+}
+
+function setBudget(){
+  document.getElementById('budgetInput').value=moneyBudget>0?moneyBudget:'';
+  document.getElementById('modal-budget').classList.add('open');
+  setTimeout(()=>document.getElementById('budgetInput').focus(),80);
+}
+function saveBudget(){
+  const v=parseFloat(document.getElementById('budgetInput').value);
+  if(!v||v<=0){showToast('请输入有效金额');return;}
+  moneyBudget=v;
+  localStorage.setItem('toolbox_budget',String(v));
+  renderGoals();closeModal('modal-budget');
+  showToast('预算已设置 ✅');
+}
+
+function setSaving(){
+  document.getElementById('savingTarget').value=moneySavingTarget>0?moneySavingTarget:'';
+  document.getElementById('modal-saving').classList.add('open');
+  setTimeout(()=>document.getElementById('savingTarget').focus(),80);
+}
+function saveSaving(){
+  const v=parseFloat(document.getElementById('savingTarget').value);
+  if(!v||v<=0){showToast('请输入有效金额');return;}
+  moneySavingTarget=v;
+  localStorage.setItem('toolbox_saving_target',String(v));
+  renderGoals();closeModal('modal-saving');
+  showToast('储蓄目标已设置 ✅');
+}
+
+const TAG_COLORS={
+  '🍜 餐饮':'#E07060','🚇 交通':'#6A8FC9','🛍️ 购物':'#9B7DB5','🎬 娱乐':'#DAA520',
+  '🏥 医疗':'#5DAE7B','📚 学习':'#4FB4A4','🏠 居住':'#E8923C','☕ 咖啡':'#8B6914',
+  '💄 美妆':'#D979A2','🐾 宠物':'#5DAE7B','💼 工作':'#818CF8','🎁 其他':'#9CA3AF'
+};
+
+/* ══════════════════════════════════════
+   COUNTDOWN & ANNIVERSARY
+   ══════════════════════════════════════ */
+const CD_ICON_LIST = ['🎂','❤️','🧑','👩','👨','👧','👦','👴','👵','👫','👭','👬','🚗','📚','🛏️','🎮','💼','✈️','🏠','🌸','⭐','🎯','🎵','🎬','🏃','🍀','🎁','💎','🔥','🌈','🌍','☕','🎨','🎪','🎌'];
+
+let cdSelectedEmoji='';
+
+function setCdType(type){
+  cdCurrentType=type;
+  document.getElementById('cdTypeFuture').classList.toggle('active',type==='future');
+  document.getElementById('cdTypePast').classList.toggle('active',type==='past');
+  document.getElementById('cdDateLabel').textContent=type==='future'?'目标日期':'纪念日期';
+}
+
+function renderCd(){
+  const grid=document.getElementById('cdGrid');const empty=document.getElementById('cdEmpty');
+  if(!countdowns.length){grid.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';grid.innerHTML='';
+  const now=new Date();now.setHours(0,0,0,0);
+  countdowns.sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach((cd,i)=>{
+    const target=new Date(cd.date);target.setHours(0,0,0,0);
+    const diff=Math.round((target-now)/86400000);
+    const isPast=diff<0;
+    const isAnniversary=cd.type==='past';
+    const icon=cd.icon||'📅';
+
+    const card=document.createElement('div');card.className='cd-card';
+    let displayNum,displayLabel,subLabel,typeLabel,typeClass;
+
+    if(isAnniversary){
+      const daysSince=Math.abs(diff);
+      const years=Math.floor(daysSince/365);
+      displayNum=daysSince;displayLabel='天';
+      subLabel=years>0?'第 '+years+' 年':'';
+      typeLabel='🎉 纪念日';typeClass='past';
+    } else if(isPast&&diff<0){
+      displayNum=Math.abs(diff);displayLabel='天前';
+      subLabel='已过期';typeLabel='⏰ 倒计时';typeClass='past';
+    } else if(diff===0){
+      displayNum='🎉 今天!';displayLabel='';subLabel='就是今天';
+      typeLabel='⏰ 倒计时';typeClass='future';
+    } else {
+      displayNum=diff;displayLabel='天后';subLabel='';
+      typeLabel='⏰ 倒计时';typeClass='future';
+    }
+
+    card.innerHTML=
+      '<div class="cd-head">'+
+        '<div class="cd-left">'+
+          '<div class="cd-name">'+icon+' '+esc(cd.name)+'</div>'+
+          '<div class="cd-date">'+cd.date+'</div>'+
+        '</div>'+
+        '<div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">'+
+          '<span class="cd-type '+typeClass+'">'+typeLabel+'</span>'+
+          '<button class="cd-del" onclick="delCd('+i+')">✕</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="cd-num">'+displayNum+(displayLabel?'<span>'+displayLabel+'</span>':'')+'</div>'+
+      (subLabel?'<div class="cd-sub">'+subLabel+'</div>':'');
+    grid.appendChild(card);
+  });
+}
+
+function openCdModal(){
+  cdCurrentType='future';cdSelectedEmoji='';
+  // build emoji grid
+  const eg=document.getElementById('cdEmojiGrid');eg.innerHTML='';
+  CD_ICON_LIST.forEach(e=>{
+    const b=document.createElement('button');b.className='emoji-btn';b.textContent=e;
+    b.onclick=function(){eg.querySelectorAll('.emoji-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');cdSelectedEmoji=e;};
+    eg.appendChild(b);
+  });
+  document.getElementById('cdTypeFuture').classList.add('active');
+  document.getElementById('cdTypePast').classList.remove('active');
+  document.getElementById('cdDateLabel').textContent='目标日期';
+  document.getElementById('cdName').value='';document.getElementById('cdDate').value='';
+  document.getElementById('modal-cd').classList.add('open');
+  setTimeout(()=>document.getElementById('cdName').focus(),80);
+}
+function saveCd(){
+  const name=document.getElementById('cdName').value.trim();
+  const date=document.getElementById('cdDate').value;
+  if(!name||!date){showToast('请填写完整');return;}
+  countdowns.push({name,date,type:cdCurrentType,icon:cdSelectedEmoji||'📅'});
+  persistCd();renderCd();closeModal('modal-cd');
+}
+function delCd(i){countdowns.splice(i,1);persistCd();renderCd();}
+
+/* ══════════════════════════════════════
+   NOTES (CATEGORIZED)
+   ══════════════════════════════════════ */
+let noteEditingId = null;
+
+const EMOJI_LIST = ['📦','🍜','📚','🏃','💭','🛠','🌐','💡','✈️','🎬','🎵','🎮','📷','🎨','🧘','💼','🏠','🌸','🎁','📝','☕','🍵','🧸','🔧','🌿','⭐','🔥','💎','🎯','🌈','🍀','🎉','🧩','📌','💊','⚡','💫'];
+
+function ensureDefaultCat(){
+  if(!noteCategories.length){
+    noteCategories.push(
+      {id:'default',name:'默认',icon:'📦'},
+      {id:'food',name:'美食',icon:'🍜'},
+      {id:'knowledge',name:'知识',icon:'📚'},
+      {id:'sport',name:'运动',icon:'🏃'},
+      {id:'thought',name:'个人感悟',icon:'💭'},
+      {id:'life',name:'生活技巧',icon:'🛠'},
+      {id:'web',name:'网站收藏',icon:'🌐'},
+      {id:'idea',name:'灵感',icon:'💡'},
+      {id:'travel',name:'旅行',icon:'✈️'},
+      {id:'movie',name:'影视',icon:'🎬'}
+    );
+    notes.forEach(n=>{if(!n.category)n.category='default';});
+    notes.forEach(n=>{if(n.text&&!n.title){n.title=n.text;n.body='';}});
+    saveNotes();saveNoteCats();
+  }
+}
+
+function renderNotes(){
+  ensureDefaultCat();
+  if(currentNoteCategory===null){
+    renderCategories();
+  } else {
+    document.getElementById('catView').style.display='none';
+    document.getElementById('noteView').style.display='block';
+    const cat=noteCategories.find(c=>c.id===currentNoteCategory);
+    document.getElementById('noteCatTitle').textContent=(cat?cat.icon+' ':'')+(cat?cat.name:'');
+    renderNotesInCat();
+  }
+}
+
+function renderCategories(){
+  const catView=document.getElementById('catView');
+  const noteView=document.getElementById('noteView');
+  catView.style.display='block';noteView.style.display='none';
+  const grid=document.getElementById('catGrid');
+  let html='';
+  noteCategories.forEach(cat=>{
+    const count=notes.filter(n=>n.category===cat.id).length;
+    html+=`<div class="cat-card" onclick="openCategory('${cat.id}')">
+      <button class="cat-del" onclick="event.stopPropagation();delCat('${cat.id}')">✕</button>
+      <div class="cat-emoji">${cat.icon||'📦'}</div>
+      <div class="cat-name">${esc(cat.name)}</div>
+      <div class="cat-count">${count} 条笔记</div>
+    </div>`;
+  });
+  html+=`<div class="cat-add-card" onclick="openCatModal()">
+    <div class="ca-icon">＋</div><div class="ca-label">新建分类</div>
+  </div>`;
+  grid.innerHTML=html;
+  document.getElementById('noteEmpty').style.display='none';
+}
+
+function openCategory(id){
+  currentNoteCategory=id;
+  const cat=noteCategories.find(c=>c.id===id);
+  document.getElementById('noteCatTitle').textContent=(cat?cat.icon+' ':'')+(cat?cat.name:'');
+  renderNotesInCat();
+  document.getElementById('catView').style.display='none';
+  document.getElementById('noteView').style.display='block';
+}
+
+function backToCategories(){
+  currentNoteCategory=null;
+  document.getElementById('catView').style.display='block';
+  document.getElementById('noteView').style.display='none';
+  renderCategories();
+}
+
+function renderNotesInCat(){
+  const grid=document.getElementById('noteGrid');
+  const empty=document.getElementById('noteEmpty');
+  const filtered=notes.filter(n=>n.category===currentNoteCategory);
+  if(!filtered.length){
+    grid.innerHTML='';empty.style.display='block';return;
+  }
+  empty.style.display='none';grid.innerHTML='';
+  filtered.slice().reverse().forEach((n,i)=>{
+    const card=document.createElement('div');card.className='note-card';
+    const realIdx=notes.indexOf(n);
+    card.setAttribute('onclick','editNote('+realIdx+')');
+    const preview=n.body?n.body.split('\n').filter(l=>l.trim())[0]||'':'';
+    card.innerHTML=
+      '<div class="note-title">'+esc(n.title||'无标题')+'</div>'+
+      (preview?'<div class="note-body">'+esc(preview)+'</div>':'')+
+      '<div class="note-time">'+n.time+'<button class="note-del" onclick="event.stopPropagation();delNote('+realIdx+')">✕</button></div>';
+    grid.appendChild(card);
+  });
+}
+
+function openNoteModal(){
+  noteEditingId=null;
+  document.getElementById('noteModalTitle').textContent='✍️ 添加备忘录';
+  document.getElementById('noteTitle').value='';
+  document.getElementById('noteBody').value='';
+  document.getElementById('modal-note').classList.add('open');
+  setTimeout(()=>document.getElementById('noteTitle').focus(),80);
+}
+
+function editNote(i){
+  const n=notes[i];if(!n)return;
+  noteEditingId=i;
+  document.getElementById('noteModalTitle').textContent='🖌️ 编辑备忘录';
+  document.getElementById('noteTitle').value=n.title||'';
+  document.getElementById('noteBody').value=n.body||'';
+  document.getElementById('modal-note').classList.add('open');
+  setTimeout(()=>document.getElementById('noteTitle').focus(),80);
+}
+
+function saveNote(){
+  const title=document.getElementById('noteTitle').value.trim();
+  const body=document.getElementById('noteBody').value.trim();
+  if(!title&&!body){showToast('写点什么吧');return;}
+  if(!currentNoteCategory&&noteCategories.length)currentNoteCategory=noteCategories[0].id;
+  if(!currentNoteCategory){showToast('请先创建分类');closeModal('modal-note');return;}
+  const d=new Date();
+  const time=d.getFullYear()+'.'+(d.getMonth()+1).toString().padStart(2,'0')+'.'+d.getDate().toString().padStart(2,'0')+' '+d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
+  if(noteEditingId!==null){
+    notes[noteEditingId].title=title;
+    notes[noteEditingId].body=body;
+    notes[noteEditingId].time=time;
+    noteEditingId=null;
+  } else {
+    notes.push({title:title||'无标题',body,category:currentNoteCategory,time});
+  }
+  saveNotes();renderNotes();closeModal('modal-note');
+}
+
+function delNote(i){notes.splice(i,1);saveNotes();renderNotes();}
+
+/* ── Category management ── */
+let catSelectedEmoji='📦';
+
+function openCatModal(){
+  catSelectedEmoji='📦';
+  const grid=document.getElementById('emojiGrid');grid.innerHTML='';
+  EMOJI_LIST.forEach(e=>{
+    const b=document.createElement('button');b.className='emoji-btn';b.textContent=e;
+    if(e==='📦')b.classList.add('active');
+    b.onclick=function(){grid.querySelectorAll('.emoji-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');catSelectedEmoji=e;};
+    grid.appendChild(b);
+  });
+  document.getElementById('catName').value='';
+  document.getElementById('modal-cat').classList.add('open');
+  setTimeout(()=>document.getElementById('catName').focus(),80);
+}
+
+function saveCat(){
+  const name=document.getElementById('catName').value.trim();
+  if(!name){showToast('请输入分类名称');return;}
+  const id='cat_'+Date.now();
+  noteCategories.push({id,icon:catSelectedEmoji,name});
+  saveNoteCats();renderCategories();closeModal('modal-cat');
+}
+
+function delCat(id){
+  if(noteCategories.length<=1){showToast('至少保留一个分类');return;}
+  const cat=noteCategories.find(c=>c.id===id);
+  if(!confirm('删除分类「'+cat.name+'」？\n其中的 '+notes.filter(n=>n.category===id).length+' 条笔记也会一起删除'))return;
+  notes=notes.filter(n=>n.category!==id);
+  noteCategories=noteCategories.filter(c=>c.id!==id);
+  if(currentNoteCategory===id)currentNoteCategory=null;
+  saveNotes();saveNoteCats();renderNotes();
+}
+
+/* ══════════════════════════════════════
+   FAB
+   ══════════════════════════════════════ */
+function onFab(){
+  if(currentView==='tasks')openMatrixModal('m1');
+  else if(currentView==='money')openMoneyModal();
+  else if(currentView==='countdown')openCdModal();
+  else if(currentView==='notes'){
+    if(currentNoteCategory===null)openCatModal();else openNoteModal();
+  }
+}
+
+/* ══════════════════════════════════════
+   UTILS
+   ══════════════════════════════════════ */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function showToast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';
+    t.style.cssText='position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-80px);background:var(--ink);color:var(--surface);padding:10px 22px;border-radius:30px;font-size:13px;font-weight:600;z-index:999;transition:transform .25s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;font-family:"Noto Sans SC",sans-serif;';
+    document.body.appendChild(t);
+  }
+  t.textContent=msg;t.style.transform='translateX(-50%) translateY(0)';
+  setTimeout(()=>{t.style.transform='translateX(-50%) translateY(-80px)';},2000);
+}
+
+/* ── Modal overlay click to close ── */
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id);});
+});
+
+/* ── Refresh dashboard date periodically ── */
+setInterval(setDashDate,60000);
+</script>
+</body>
+</html>
